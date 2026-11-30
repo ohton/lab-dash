@@ -48,7 +48,7 @@ export const LoginForm = () => {
             ToastManager.success('Login successful!');
 
             // Get the previous location from navigation state, default to home
-            const from = (location.state as any)?.from || '/';
+            const from = (location.state as any)?.from || (location.pathname !== '/login' && location.pathname !== '/signup' ? location.pathname : '/');
             navigate(from, { replace: true });
         } catch (error: any) {
             // Show error message

@@ -49,6 +49,7 @@ export const makeContext = (overrides: Partial<IAppContext> = {}): IAppContext =
     setIsFirstTimeSetup: vi.fn(),
     setupComplete: true,
     setSetupComplete: vi.fn(),
+    isAuthLoading: false,
     checkIfUsersExist: resolved(undefined),
     checkLoginStatus: resolved(undefined),
     updateAvailable: false,

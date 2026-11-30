@@ -388,7 +388,7 @@ export const ResponsiveAppBar = ({ children }: Props) => {
                                 </Typography>
                             </Box>
                         </Link>
-                        { !currentPath.includes('/settings') && !currentPath.includes('/login') && !currentPath.includes('/signup') && config?.search &&
+                        { !currentPath.includes('/settings') && !currentPath.includes('/login') && !currentPath.includes('/signup') && isLoggedIn && config?.search &&
                             <Box sx={{ width: '100%', display: { xs: 'none', sm: 'flex' }, justifyContent: 'center', flexGrow: 1 }}>
                                 <GlobalSearch />
                             </Box>
@@ -584,22 +584,24 @@ export const ResponsiveAppBar = ({ children }: Props) => {
 
                                     {/* Main Navigation */}
                                     <List>
-                                        <ListItem disablePadding>
-                                            <ListItemButton
-                                                onClick={() => {
-                                                    navigate('/');
-                                                    handleCloseDrawer();
-                                                }}
-                                                sx={{
-                                                    backgroundColor: (currentPageId === null || currentPageId === '') ? 'rgba(255, 255, 255, 0.1)' : 'transparent'
-                                                }}
-                                            >
-                                                <ListItemIcon>
-                                                    {<FaHouse style={{ color: theme.palette.text.primary, fontSize: 22 }}/> }
-                                                </ListItemIcon>
-                                                <ListItemText primary={'Home'} />
-                                            </ListItemButton>
-                                        </ListItem>
+                                        {isLoggedIn && (
+                                            <ListItem disablePadding>
+                                                <ListItemButton
+                                                    onClick={() => {
+                                                        navigate('/');
+                                                        handleCloseDrawer();
+                                                    }}
+                                                    sx={{
+                                                        backgroundColor: (currentPageId === null || currentPageId === '') ? 'rgba(255, 255, 255, 0.1)' : 'transparent'
+                                                    }}
+                                                >
+                                                    <ListItemIcon>
+                                                        {<FaHouse style={{ color: theme.palette.text.primary, fontSize: 22 }}/> }
+                                                    </ListItemIcon>
+                                                    <ListItemText primary={'Home'} />
+                                                </ListItemButton>
+                                            </ListItem>
+                                        )}
 
                                         {isLoggedIn && isAdmin && (
                                             <ListItem disablePadding>
@@ -615,7 +617,7 @@ export const ResponsiveAppBar = ({ children }: Props) => {
                                             </ListItem>
                                         )}
                                         {/* Pages Section */}
-                                        {pages.length > 0 && (
+                                        {isLoggedIn && pages.length > 0 && (
                                             <>
                                                 <Divider sx={{ my: 1 }} />
                                                 {pages.map((page) => (

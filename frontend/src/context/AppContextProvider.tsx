@@ -40,6 +40,7 @@ export const AppContextProvider = ({ children }: Props) => {
     const [isAdmin, setIsAdmin] = useState<boolean>(false);
     const [isFirstTimeSetup, setIsFirstTimeSetup] = useState<boolean | null>(null);
     const [setupComplete, setSetupComplete] = useState<boolean>(false);
+    const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
 
     // Update checker states
     const [updateAvailable, setUpdateAvailable] = useState<boolean>(false);
@@ -52,9 +53,13 @@ export const AppContextProvider = ({ children }: Props) => {
     // Initialize authentication state and check if first time setup
     useEffect(() => {
         const initializeAuth = async () => {
-            await checkIfUsersExist();
-            await checkLoginStatus();
-            // Don't load layout here - let URL-based initialization handle it
+            try {
+                await checkIfUsersExist();
+                await checkLoginStatus();
+                // Don't load layout here - let URL-based initialization handle it
+            } finally {
+                setIsAuthLoading(false);
+            }
         };
 
         initializeAuth();
@@ -1204,6 +1209,7 @@ export const AppContextProvider = ({ children }: Props) => {
             setIsFirstTimeSetup,
             setupComplete,
             setSetupComplete,
+            isAuthLoading,
             checkIfUsersExist,
             checkLoginStatus,
             // Update states

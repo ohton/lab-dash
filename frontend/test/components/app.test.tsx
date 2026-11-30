@@ -27,24 +27,32 @@ afterEach(() => {
 });
 
 describe('App', () => {
-    it('shows the dashboard under the app bar on the home route', () => {
-        renderWithProviders(<App />, { context: { dashboardLayout: [plex] } });
+    it('shows the dashboard under the app bar on the home route when logged in', () => {
+        renderWithProviders(<App />, { context: { isLoggedIn: true, dashboardLayout: [plex] } });
 
         expect(screen.getByText('Plex')).toBeTruthy();
         expect(screen.getAllByText('Lab Dash').length).toBeGreaterThan(0);
         expect(document.title).toBe('Lab Dash');
     });
 
+    it('shows the login screen on the home route when not logged in', async () => {
+        renderWithProviders(<App />, { context: { isLoggedIn: false, dashboardLayout: [plex] } });
+
+        expect(await screen.findByRole('heading', { name: 'Login' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Login' })).toBeTruthy();
+        expect(screen.queryByText('Plex')).toBeNull();
+    });
+
     it('titles the document and the app bar after the configured title', () => {
-        renderWithProviders(<App />, { context: { config: emptyConfig({ title: 'Home Lab' }) } });
+        renderWithProviders(<App />, { context: { isLoggedIn: true, config: emptyConfig({ title: 'Home Lab' }) } });
 
         expect(document.title).toBe('Home Lab');
         expect(screen.getAllByText('Home Lab').length).toBeGreaterThan(0);
         expect(screen.queryByText('Lab Dash')).toBeNull();
     });
 
-    it('shows a page route as the dashboard too', () => {
-        renderWithProviders(<App />, { route: '/media', context: { pages: [makePage('Media')], dashboardLayout: [plex] } });
+    it('shows a page route as the dashboard too when logged in', () => {
+        renderWithProviders(<App />, { route: '/media', context: { isLoggedIn: true, pages: [makePage('Media')], dashboardLayout: [plex] } });
 
         expect(screen.getByText('Plex')).toBeTruthy();
     });
@@ -66,7 +74,8 @@ describe('App', () => {
         renderWithProviders(<><App /><Location /></>, { route: '/settings', context: { dashboardLayout: [plex] } });
 
         await waitFor(() => expect(location()).toBe('/'));
-        expect(await screen.findByText('Plex')).toBeTruthy();
+        expect(await screen.findByRole('heading', { name: 'Login' })).toBeTruthy();
+        expect(screen.queryByText('Plex')).toBeNull();
         expect(screen.queryByRole('heading', { name: 'Settings' })).toBeNull();
     });
 
@@ -77,8 +86,8 @@ describe('App', () => {
         expect(screen.queryByText('Plex')).toBeNull();
     });
 
-    it('returns to the dashboard once setup is complete', () => {
-        renderWithProviders(<App />, { context: { isFirstTimeSetup: true, setupComplete: true, dashboardLayout: [plex] } });
+    it('returns to the dashboard once setup is complete and logged in', () => {
+        renderWithProviders(<App />, { context: { isFirstTimeSetup: true, setupComplete: true, isLoggedIn: true, dashboardLayout: [plex] } });
 
         expect(screen.getByText('Plex')).toBeTruthy();
         expect(screen.queryByText('Welcome to Lab Dash')).toBeNull();

@@ -36,6 +36,7 @@ export interface IAppContext {
     setIsFirstTimeSetup: Dispatch<SetStateAction<boolean | null>>;
     setupComplete: boolean;
     setSetupComplete: Dispatch<SetStateAction<boolean>>;
+    isAuthLoading: boolean;
     checkIfUsersExist: () => Promise<void>;
     checkLoginStatus: () => Promise<void>;
     // Update states

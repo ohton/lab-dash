@@ -46,6 +46,8 @@ export const App = () => {
         config,
         isFirstTimeSetup,
         setupComplete,
+        isLoggedIn,
+        isAuthLoading,
         pages
     } = useAppContext();
 
@@ -160,6 +162,14 @@ export const App = () => {
         />
     );
 
+    if (isAuthLoading || isFirstTimeSetup === null) {
+        return (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+                {/* Loading state */}
+            </Box>
+        );
+    }
+
     return (
         <>
             {globalStyles}
@@ -169,8 +179,24 @@ export const App = () => {
             <RealtimeStatusBanner />
             <Routes>
                 <Route element={<WithNav />}>
-                    <Route path='/' element={isFirstTimeSetup && !setupComplete ? <SetupPage /> : <DashboardPage />}/>
-                    <Route path='/:pageName' element={isFirstTimeSetup && !setupComplete ? <SetupPage /> : <DashboardPage />}/>
+                    <Route path='/' element={
+                        isFirstTimeSetup && !setupComplete ? (
+                            <SetupPage />
+                        ) : !isLoggedIn ? (
+                            <LoginPage />
+                        ) : (
+                            <DashboardPage />
+                        )
+                    }/>
+                    <Route path='/:pageName' element={
+                        isFirstTimeSetup && !setupComplete ? (
+                            <SetupPage />
+                        ) : !isLoggedIn ? (
+                            <LoginPage />
+                        ) : (
+                            <DashboardPage />
+                        )
+                    }/>
                     <Route path='/settings' element={<SettingsPage />}/>
                     <Route path='/login' element={<LoginPage />}/>
                     <Route path='/signup' element={<LoginPage />}/>
